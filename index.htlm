@@ -1,0 +1,288 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Gardening Products | GROW • GREEN • THRIVE</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            300: '#86efac',
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        },
+                        earth: {
+                            600: '#78350f',
+                            800: '#451a03',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for clean botanical feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f0fdf4;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #16a34a;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #15803d;
+        }
+        .badge-shadow {
+            box-shadow: 0 10px 25px -5px rgba(20, 83, 45, 0.25);
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-slate-800 antialiased flex flex-col min-h-screen">
+
+    <!-- Toast Notification Container (Replaces alert()) -->
+    <div id="toast-container" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-brand-900 text-brand-50 text-xs sm:text-sm py-2 px-4">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-4">
+                <a href="tel:01570257421" class="flex items-center gap-1.5 hover:text-brand-300 transition">
+                    <i data-lucide="phone" class="w-3.5 h-3.5 text-brand-400"></i>
+                    <span>01570257421</span>
+                </a>
+                <a href="mailto:happygardening.products@gmail.com" class="hidden md:flex items-center gap-1.5 hover:text-brand-300 transition">
+                    <i data-lucide="mail" class="w-3.5 h-3.5 text-brand-400"></i>
+                    <span>happygardening.products@gmail.com</span>
+                </a>
+            </div>
+            <div class="flex items-center gap-3 ml-auto">
+                <span class="hidden sm:inline-block text-brand-200 font-medium">happygardening.products</span>
+                <a href="https://www.facebook.com/share/1GyGxRUd7N/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 text-white px-2.5 py-0.5 rounded-full text-xs font-medium transition shadow-sm">
+                    <i data-lucide="facebook" class="w-3.5 h-3.5"></i>
+                    <span>Facebook Page</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-brand-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo & Name -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('store')">
+                    <!-- Custom Circular SVG Logo inspired by Happy Gardening Products badge -->
+                    <div class="w-14 h-14 rounded-full bg-white border-2 border-brand-700 p-0.5 flex items-center justify-center shadow-md shrink-0 relative overflow-hidden">
+                        <svg viewBox="0 0 120 120" class="w-full h-full">
+                            <circle cx="60" cy="60" r="56" fill="#ffffff" stroke="#15803d" stroke-width="4"/>
+                            <circle cx="60" cy="60" r="50" fill="none" stroke="#4ade80" stroke-width="1.5"/>
+                            <!-- Top Sprout -->
+                            <path d="M60 28 C55 16, 42 15, 42 15 C42 15, 44 27, 60 28 Z" fill="#16a34a"/>
+                            <path d="M60 28 C65 16, 78 15, 78 15 C78 15, 76 27, 60 28 Z" fill="#4ade80"/>
+                            <!-- Side Vines -->
+                            <path d="M22 72 Q15 48 28 30" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M98 72 Q105 48 92 30" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>
+                            <!-- Text -->
+                            <text x="60" y="48" text-anchor="middle" font-family="Playfair Display, serif" font-weight="bold" font-size="16" fill="#14532d">Happy</text>
+                            <text x="60" y="64" text-anchor="middle" font-family="Playfair Display, serif" font-weight="bold" font-size="14" fill="#16a34a">Gardening</text>
+                            <text x="60" y="76" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="9" fill="#5c2d16">PRODUCTS</text>
+                            <!-- Hand & Soil -->
+                            <path d="M32 88 Q60 98 88 86 Q76 96 54 95 Q36 94 32 88 Z" fill="#15803d"/>
+                            <ellipse cx="60" cy="86" rx="11" ry="3.5" fill="#78350f"/>
+                            <path d="M60 85 L60 79 M60 81 Q54 77 52 79 M60 81 Q66 77 68 79" stroke="#22c55e" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-xl font-extrabold text-brand-900 leading-tight tracking-tight">Happy Gardening Products</h1>
+                        <p class="text-[11px] sm:text-xs font-bold tracking-widest text-brand-600 uppercase">GROW • GREEN • THRIVE</p>
+                    </div>
+                </div>
+
+                <!-- Navigation Actions -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Storefront Button -->
+                    <button id="nav-store-btn" onclick="switchView('store')" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold bg-brand-50 text-brand-800 hover:bg-brand-100 transition">
+                        <i data-lucide="store" class="w-4 h-4"></i>
+                        <span>Shop</span>
+                    </button>
+
+                    <!-- Track Order Button -->
+                    <button onclick="openTrackModal()" class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-sm font-semibold border border-brand-200 bg-white text-brand-800 hover:bg-brand-50 transition shadow-sm">
+                        <i data-lucide="package-search" class="w-4 h-4 text-brand-600"></i>
+                        <span>Track Order</span>
+                    </button>
+
+                    <!-- Cart Button (Visible in Storefront) -->
+                    <button id="header-cart-btn" onclick="openCartDrawer()" class="relative inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-sm font-semibold bg-brand-700 hover:bg-brand-800 text-white transition shadow-md">
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Cart</span>
+                        <span id="cart-count-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold bg-amber-400 text-brand-950 rounded-full">0</span>
+                    </button>
+
+                    <!-- Admin Panel Toggle -->
+                    <button id="admin-nav-btn" onclick="handleAdminNavClick()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-semibold bg-slate-800 hover:bg-slate-900 text-white transition shadow-sm" title="Store Owner Dashboard">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-brand-400"></i>
+                        <span class="hidden md:inline" id="admin-nav-label">Admin</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: CUSTOMER STOREFRONT (READ-ONLY FOR STORE SETTINGS)            -->
+    <!-- ===================================================================== -->
+    <main id="storefront-view" class="flex-grow">
+        <!-- Hero Section -->
+        <section class="relative bg-gradient-to-br from-brand-900 via-brand-800 to-emerald-950 text-white overflow-hidden">
+            <div class="absolute inset-0 opacity-10 pointer-events-none">
+                <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <pattern id="leaf-pattern" width="60" height="60" patternUnits="userSpaceOnUse">
+                            <path d="M30 5 C45 5 55 20 55 35 C40 35 30 20 30 5 Z" fill="currentColor"/>
+                            <path d="M5 40 C20 40 30 55 30 55 C15 55 5 45 5 40 Z" fill="currentColor"/>
+                        </pattern>
+                    </defs>
+                    <rect width="100%" height="100%" fill="url(#leaf-pattern)"/>
+                </svg>
+            </div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-700/60 border border-brand-500/40 text-brand-200 text-xs font-semibold tracking-wide uppercase">
+                            <i data-lucide="sprout" class="w-4 h-4 text-brand-300"></i>
+                            <span>Bangladesh's Trusted Rooftop & Home Gardening Store</span>
+                        </div>
+                        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+                            Nurture Nature at Home. <span class="text-brand-300">Grow, Green & Thrive.</span>
+                        </h2>
+                        <p class="text-brand-100 text-base sm:text-lg max-w-2xl leading-relaxed">
+                            Premium organic fertilizers, heirloom seeds, durable planters, and professional gardening tools delivered straight to your doorstep across Narayanganj, Dhaka, and all of Bangladesh.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-3 pt-2">
+                            <a href="#catalog-section" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-brand-500 hover:bg-brand-400 text-brand-950 font-bold text-sm sm:text-base transition shadow-lg">
+                                <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                                <span>Browse Products</span>
+                            </a>
+                            <button onclick="openTrackModal()" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm sm:text-base transition backdrop-blur-sm">
+                                <i data-lucide="truck" class="w-5 h-5 text-brand-300"></i>
+                                <span>Track Your Order</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Delivery Rates & Store Quick Card -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 space-y-4 shadow-2xl">
+                            <div class="flex items-center justify-between border-b border-white/15 pb-3">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="p-2 rounded-xl bg-brand-500/20 text-brand-300">
+                                        <i data-lucide="truck" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold text-white text-base">Transparent Delivery Charges</h3>
+                                        <p class="text-xs text-brand-200">Fast shipping via Steadfast & Pathao</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <ul class="space-y-2.5 text-sm">
+                                <li class="flex items-center justify-between bg-black/20 px-3.5 py-2.5 rounded-xl">
+                                    <span class="flex items-center gap-2 text-brand-100"><i data-lucide="map-pin" class="w-4 h-4 text-brand-400"></i> Inside Narayanganj City</span>
+                                    <span class="font-bold text-brand-300">৳80</span>
+                                </li>
+                                <li class="flex items-center justify-between bg-black/20 px-3.5 py-2.5 rounded-xl">
+                                    <span class="flex items-center gap-2 text-brand-100"><i data-lucide="map-pin" class="w-4 h-4 text-brand-400"></i> Inside Dhaka City</span>
+                                    <span class="font-bold text-brand-300">৳100</span>
+                                </li>
+                                <li class="flex items-center justify-between bg-black/20 px-3.5 py-2.5 rounded-xl">
+                                    <span class="flex items-center gap-2 text-brand-100"><i data-lucide="globe" class="w-4 h-4 text-brand-400"></i> Outside Dhaka (All BD)</span>
+                                    <span class="font-bold text-brand-300">৳120</span>
+                                </li>
+                            </ul>
+                            <div class="bg-amber-400/20 border border-amber-300/30 rounded-xl p-3 text-xs text-amber-100 flex items-start gap-2">
+                                <i data-lucide="scale" class="w-4 h-4 text-amber-300 shrink-0 mt-0.5"></i>
+                                <span>Base rates cover up to <strong>1 kg</strong>. For orders over 1 kg, an additional <strong>৳20 per kg</strong> applies automatically at checkout.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Catalog Section -->
+        <section id="catalog-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <!-- Filter & Search Controls -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Gardening Essentials</h2>
+                    <p class="text-sm text-slate-500 mt-1">Select items to add to your cart and order directly online</p>
+                </div>
+
+                <!-- Search Input -->
+                <div class="relative w-full md:w-80">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="product-search" oninput="renderStoreProducts()" placeholder="Search seeds, soil, pots, tools..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent shadow-sm">
+                </div>
+            </div>
+
+            <!-- Category Pills -->
+            <div id="category-filters" class="flex items-center gap-2 overflow-x-auto pb-3 mb-6 no-scrollbar">
+                <button onclick="setCategoryFilter('All')" data-cat="All" class="cat-pill px-4 py-2 rounded-xl text-sm font-semibold bg-brand-700 text-white shadow-sm transition whitespace-nowrap">All Products</button>
+                <button onclick="setCategoryFilter('Seeds')" data-cat="Seeds" class="cat-pill px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-brand-50 transition whitespace-nowrap">Seeds</button>
+                <button onclick="setCategoryFilter('Soil & Fertilizer')" data-cat="Soil & Fertilizer" class="cat-pill px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-brand-50 transition whitespace-nowrap">Soil & Fertilizer</button>
+                <button onclick="setCategoryFilter('Tools')" data-cat="Tools" class="cat-pill px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-brand-50 transition whitespace-nowrap">Gardening Tools</button>
+                <button onclick="setCategoryFilter('Pots & Planters')" data-cat="Pots & Planters" class="cat-pill px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-brand-50 transition whitespace-nowrap">Pots & Planters</button>
+                <button onclick="setCategoryFilter('Live Plants')" data-cat="Live Plants" class="cat-pill px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-brand-50 transition whitespace-nowrap">Live Plants</button>
+            </div>
+
+            <!-- Product Grid -->
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: PROTECTED ADMIN DASHBOARD (REQUIRES LOGIN)                    -->
+    <!-- ===================================================================== -->
+    <main id="admin-view" class="hidden flex-grow bg-slate-100 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <!-- Admin Header Banner -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-brand-100 text-brand-800 text-xs font-bold mb-1">
+                        <span class="w-2 h-2 rounded-full bg-brand-600 animate-pulse"></span>
+                        <span>Authenticated Admin Session: Happy990</span>
+                    </div>
+                    <h2 class="text-2xl font-extrabold text-slate-900">Store Management Dashboard</h2>
+                    <p class="text-sm text-slate-500">Manage products, upload photos, process orders, and update Steadfast/Pathao courier status.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button onclick="openDomainGuideModal()" class="inline-flex items-center gap-1.5 px
